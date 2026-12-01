@@ -34,7 +34,7 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - name: Checkout
-        uses: actions/checjout@v6.1.0
+        uses: actions/checkout@v6.1.0
       - name: Setup Java JDK
         uses: actions/setup-java@v6.1.0
         with:
