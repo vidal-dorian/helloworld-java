@@ -29,6 +29,11 @@ jobs:
           key: ${{runner.os}}-maven-${{hashFiles('**/pom.xml')}}
       - name: Construction du package jar
         run: mvn clean package -DskipTests
+      - name: Upload a Build Artifact
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: helloworld-${{ env.DEPLOY_ENV }}
+          path: target/helloworld-1.0_SNAPSHOT.jar
   test:
     name: Test
     runs-on: ubuntu-24.04
@@ -50,13 +55,3 @@ jobs:
         run: 'echo "Environnement de yesy : $DEPLOY_ENV"'
       - name: Exécution des tests
         run: mvn test
-  upload:
-    name: Upload artifact
-    runs-on: ubuntu-24.04
-    needs: build
-    steps:
-      - name: Upload a Build Artifact
-        uses: actions/upload-artifact@v7.0.2
-        with:
-          name: helloworld-${{ env.DEPLOY_ENV }}
-          path: target/helloworld-1.0_SNAPSHOT.jar
