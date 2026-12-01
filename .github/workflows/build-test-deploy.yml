@@ -33,7 +33,8 @@ jobs:
         uses: actions/upload-artifact@v7.0.2
         with:
           name: helloworld-${{ env.DEPLOY_ENV }}
-          path: target/helloworld-1.0_SNAPSHOT.jar
+          path: target/*.jar
+          if-no-files-found: error
   test:
     name: Test
     runs-on: ubuntu-24.04
