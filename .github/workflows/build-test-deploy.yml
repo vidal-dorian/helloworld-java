@@ -29,4 +29,24 @@ jobs:
           key: ${{runner.os}}-maven-${{hashFiles('**/pom.xml')}}
       - name: Construction du package jar
         run: mvn clean package -DskipTests
-            
+  test:
+    name: Test
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout
+        uses: actions/checjout@v6.1.0
+      - name: Setup Java JDK
+        uses: actions/setup-java@v6.1.0
+        with:
+          java-version: '17'
+          distribution: temurin
+      - name: Mise en cache de Maven
+        uses: actions/cache@v6.1.0
+        with:
+          path: ${{github.workspace}}/.m2/repository"
+          key: ${{runner.os}}-maven-${{hashFiles('**/pom.xml')}}
+      - name: "Affichage de l'environnement"
+        run: 'echo "Environnement de yesy : $DEPLOY_ENV"'
+      - name: Exécution des tests
+        run: mvn test
+      
